@@ -95,6 +95,15 @@ On Windows, right-click the files and choose *Install*.
   redistributed; this downloads exactly the ~1,500 pages used, from their holders.
 - `WORKLOG.md`: the dated working log.
 
+## Changes
+
+- **1.1** (December 2026): no more ink wedges where two strokes nearly meet. The tracing step
+  that restores faint hairlines used to fill the narrow gap between close strokes, capping a stroke
+  with a small diamond or joining two strokes. 132 letters across 32 faces lose such a wedge;
+  nothing else changes. Also since 1.0: Small Pica No. 1 roman X, Pica italic ct and roman ffi,
+  Two Lines English italic p and comma, and degenerate spacing in a few sorts corrected.
+- **1.0** (October 2026): first release.
+
 ## Credits
 
 The reconstruction depends entirely on scans made freely available by:
