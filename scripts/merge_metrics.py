@@ -12,7 +12,7 @@ A = json.load(open(os.path.join(avg, "metrics_1734.json"), encoding="utf-8"))
 B = json.load(open(os.path.join(avg, "metrics_book.json"), encoding="utf-8"))
 import glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import typelib_profile as _prof  # noqa: E402   per-project settings (N:\Claude Work\_typelib)
+import typelib_profile as _prof  # noqa: E402   per-project settings (the shared library)
 on_sheet = set()
 for f in [f for pat in PRIMARY.split(",") for f in glob.glob(os.path.join(pat, "instances.json"))]:
     on_sheet |= {i["ch"] for i in json.load(open(f, encoding="utf-8"))["instances"]}
@@ -100,6 +100,22 @@ if check:
     print(f"capital widths vs 1734 alphabet line: mean diff {d.mean():+.2f} px, rms {np.sqrt((d**2).mean()):.2f} px (n={len(d)})")
     for c, a, b in check:
         print(f"  {c}: rebuilt {a:6.1f}  alphabet-line {b:6.1f}")
+
+# Book-only lowercase whose measured side is far out of line with the sheet's lowercase gets
+# that side's sheet median instead: the Bringer italic h came out with a 35 px left side
+# (n: 2 px), "ac barias", "buic" (Nov 12 2026).
+lc = [c for c in a_ if len(c) == 1 and c.islower()]
+if lc:
+    med_l, med_r = float(np.median([a_[c]["lsb"] for c in lc])), float(np.median([a_[c]["rsb"] for c in lc]))
+    for c in list(out):
+        if len(c) == 1 and c.islower() and c not in a_:
+            m = out[c]; l, r = m["lsb"], m["rsb"]
+            bad_l, bad_r = l > med_l + max(8.0, 2 * abs(med_l)), r > med_r + max(8.0, 2 * abs(med_r))
+            if bad_l or bad_r:
+                l, r = (med_l if bad_l else l), (med_r if bad_r else r)
+                out[c] = dict(m, lsb=float(l), rsb=float(r), adv=float(l + m["inkw"] + r),
+                              source=m.get("source", "") + f"; outlying side(s) set to sheet lowercase median")
+                print(f"  {c}: side out of line, now lsb {l:.1f} rsb {r:.1f}")
 
 # thinly measured ligatures: keep the ligature's own traced ink, give it the
 # first component's left and the last component's right sidebearing

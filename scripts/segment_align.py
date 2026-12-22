@@ -18,7 +18,7 @@ import numpy as np
 # components smaller than this are specks (dust, Greek-accent leftovers): at 600 ppi a
 # Cicero i-dot or full stop is 41 px and up on the Berner sheets (Caslon used 12)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import typelib_profile as _prof  # noqa: E402   per-project settings (N:\Claude Work\_typelib)
+import typelib_profile as _prof  # noqa: E402   per-project settings (the shared library)
 MIN_AREA = _prof.get("min_area")   # Caslon 12, Garamont and Colines 30
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -198,6 +198,13 @@ def main():
         twords = tokens(tline)
         gaps = [gl[k + 1][0] - gl[k][1] for k in range(len(gl) - 1)]
         cuts = sorted(sorted(range(len(gaps)), key=lambda k: -gaps[k])[:len(twords) - 1])
+        if "--width_cuts" in sys.argv:
+            # pied settings: breaks that also fit each word's expected width (word_cuts.py);
+            # wildcards are sized from their letters, never from their own (junk) averages
+            import word_cuts
+            TT = {k: v for k, v in T.items() if not k.startswith("LIG:")}
+            cuts = word_cuts.cut([(g[0], g[1]) for g in gl],
+                                 [word_cuts.word_w([t.strip("{}") for t in w], TT, hmed) for w in twords], hmed)
         spans, s0 = [], 0
         for k in cuts:
             spans.append(gl[s0:k + 1]); s0 = k + 1

@@ -2,7 +2,7 @@
 
 Usage: python -I -X utf8 scripts/fix_tle_italic_p.py   (from the project root; idempotent)
 
-Found by check_glyphs.py (N:\\Claude Work\\_typelib) and confirmed on the published font: on the
+Found by check_glyphs.py (the shared library) and confirmed on the published font: on the
 sheet's line 2, "Catilina, patientia", the aligner put the comma of "Catilina," into the p's box
 (typing p set ",p") and labelled a 11 x 17 px speck as that comma. The averager then kept the three
 specks and rejected the two real commas of line 1 ("abutere,") as the minority.

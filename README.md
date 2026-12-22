@@ -97,6 +97,16 @@ On Windows, right-click the files and choose *Install*.
 
 ## Changes
 
+- **1.2** (December 2026): 108 badly formed letters rebuilt, in the regular fonts. Some averages had wrong letters, blotted or broken
+  impressions among their copies; those copies are left out and the letter averaged again from the
+  good ones, or taken from the only good one. No shape is invented.
+  In the Impression fonts 66 letters change; four of these (Small Pica No. 1 italic W, Long Primer No. 1
+  italic M, Great Primer small capital v, Titling 5 T) had lost part of the letter at a break in the
+  print. The letters an italic borrows from its roman follow the roman. These letters were picked by hand and set into the
+  finished fonts, so a plain run of the scripts does not reproduce them.
+  Eight sorts that stood too far left, touching the letter before them, are moved to their place: Small
+  Pica No. 1 5 and 6 (roman and italic) and italic ?, Small Pica No. 2 italic ſt, Brevier italic fi and
+  Long Primer No. 2 italic ?.
 - **1.1** (December 2026): no more ink wedges where two strokes nearly meet. The tracing step
   that restores faint hairlines used to fill the narrow gap between close strokes, capping a stroke
   with a small diamond or joining two strokes. 132 letters across 32 faces lose such a wedge;

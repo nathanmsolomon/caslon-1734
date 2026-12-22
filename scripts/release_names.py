@@ -5,10 +5,16 @@ Usage: python -I release_names.py <font.otf> ...      (edits the files in place)
 """
 import sys, os
 from fontTools.ttLib import TTFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import typelib_profile
 
-VERSION = "1.000"
-URL = "https://github.com/nathanmsolomon/caslon-1734"
-COPYRIGHT = 'Copyright (c) 2026, Nathan Solomon (' + URL + '), with Reserved Font Name "Caslon 1734".'
+# Per-project release settings: profile key "release" (url, rfn, version, describe_clean,
+# describe_impression). Without one, Caslon 1734's values (what this script always wrote).
+_R = typelib_profile.load().get("release") or {}
+VERSION = _R.get("version", "1.000")
+URL = _R.get("url", "https://github.com/nathanmsolomon/caslon-1734")
+RFN = _R.get("rfn", "Caslon 1734")
+COPYRIGHT = 'Copyright (c) 2026, Nathan Solomon (' + URL + '), with Reserved Font Name "' + RFN + '".'
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 
@@ -16,7 +22,8 @@ LICENSE = ("This Font Software is licensed under the SIL Open Font License, Vers
 def short_family(fam):
     """Windows cuts legacy family names (nameID 1) at 31 characters, so long ones are
     shortened step by step; the full name stays in the typographic family (nameID 16)."""
-    for a, b in ((" Impression", " Imp"), ("No. ", ""), ("Two Lines ", "2L ")):
+    # a project may add its own steps (profile release "short": [[from, to], ...]), tried after these
+    for a, b in ((" Impression", " Imp"), ("No. ", ""), ("Two Lines ", "2L "), *map(tuple, _R.get("short", []))):
         if len(fam) <= 31:
             break
         fam = fam.replace(a, b)
@@ -26,6 +33,8 @@ def short_family(fam):
 
 def describe(fn):
     imp = "Impression" in fn
+    if _R:
+        return _R["describe_impression" if imp else "describe_clean"]
     return ("Reconstructed from William Caslon's specimen sheet of 1734 (McGill University Library, "
             "600 ppi) with his 1764-85 specimens and books printed in the same cut. "
             + ("Each glyph is one typical real impression. " if imp else

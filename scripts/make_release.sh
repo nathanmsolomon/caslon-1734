@@ -28,8 +28,20 @@ for f in scripts/*.py; do
     cp "$f" $R/scripts/
   fi
 done
-cp $L/typelib_profile.py $R/scripts/
+cp $L/typelib_profile.py $L/word_cuts.py $R/scripts/
 cp $L/profiles/caslon.json $R/scripts/typelib.json
+# machine-specific paths -> plain names
+python -I -X utf8 - "$R/scripts" <<'EOF'
+import sys, os, re
+d = sys.argv[1]
+for f in os.listdir(d):
+    if f.endswith(".py"):
+        p = os.path.join(d, f); s = open(p, encoding="utf-8", newline="").read()
+        t = re.sub(r"N:[\\/]+Claude Work[\\/]+_typelib", "the shared library", s)
+        t = re.sub(r"N:[\\/]+Claude Work[\\/]+Vector Tracer", "../Vector Tracer", t)
+        if t != s:
+            open(p, "w", encoding="utf-8", newline="").write(t)
+EOF
 rm -f $R/scripts/autopilot.sh      # local unattended chain (machine-specific paths)
 cp configs/*.json $R/configs/
 rm -f $R/configs/np_*.json $R/configs/pr_*.json      # Nonpareil and Pearl: dropped (too small for the scan)
