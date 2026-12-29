@@ -1,5 +1,5 @@
 {
- "release": {"version": "1.200", "describe_clean": "Reconstructed from William Caslon's specimen sheet of 1734 (McGill University Library, 600 ppi) with his 1764-85 specimens and books printed in the same cut. Each glyph is the registered average of many real impressions. Letters without reliable impressions are left out. 1000 units = the measured body.", "describe_impression": "Reconstructed from William Caslon's specimen sheet of 1734 (McGill University Library, 600 ppi) with his 1764-85 specimens and books printed in the same cut. Each glyph is one typical real impression. Letters without reliable impressions are left out. 1000 units = the measured body.", "_why": "1.1 (Dec 4 2026): hairline gap-fill wedges removed. 1.2 (Dec 22 2026): flagged letters rebuilt from checked impressions"},
+ "release": {"version": "1.300", "describe_clean": "Reconstructed from William Caslon's specimen sheet of 1734 (McGill University Library, 600 ppi) with his 1764-85 specimens and books printed in the same cut. Each glyph is the registered average of many real impressions. Letters without reliable impressions are left out. 1000 units = the measured body.", "describe_impression": "Reconstructed from William Caslon's specimen sheet of 1734 (McGill University Library, 600 ppi) with his 1764-85 specimens and books printed in the same cut. Each glyph is one typical real impression. Letters without reliable impressions are left out. 1000 units = the measured body.", "_why": "1.1 (Dec 4 2026): hairline gap-fill wedges removed. 1.2 (Dec 22 2026): flagged letters rebuilt from checked impressions. 1.3 (Dec 29 2026): wrong sorts replaced, missing letters made typable, spacing"},
  "name": "caslon",
  "description": "Reconstructed from William Caslon's 1734 specimen sheet (McGill University Library copies, 600 ppi). Each glyph is the registered average of every impression on three copies; spacing solved from printed neighbours. 1000 units = measured Pica body.",
  "win_meta": false,
@@ -21,14 +21,14 @@
  "check_glyphs": true,
  "check_refs": {
   "Roman": [
-   "N:/Claude Work/Caslon 1734/work/pica_roman_avg4",
-   "N:/Claude Work/Caslon 1734/work/en_roman_avgS",
-   "N:/Claude Work/Garamont/work/cic_roman_avgS"
+   "../Caslon 1734/work/pica_roman_avg4",
+   "../Caslon 1734/work/en_roman_avgS",
+   "../Garamont/work/cic_roman_avgS"
   ],
   "Italic": [
-   "N:/Claude Work/Caslon 1734/work/pica_italic_avg11",
-   "N:/Claude Work/Caslon 1734/work/en_italic_avgS",
-   "N:/Claude Work/Garamont/work/cic_italic_avgS"
+   "../Caslon 1734/work/pica_italic_avg11",
+   "../Caslon 1734/work/en_italic_avgS",
+   "../Garamont/work/cic_italic_avgS"
   ]
  },
  "_why": "Reproduces Caslon 1734/scripts as published (v1.0). win_meta is off because release_names.py applies the Windows fixes afterwards."

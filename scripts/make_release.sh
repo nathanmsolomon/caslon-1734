@@ -15,7 +15,7 @@ cp specimen/Caslon1734_catalogue.pdf specimen/Caslon1734_specimen.pdf specimen/c
 mkdir -p $R/specimen/reference
 cp specimen/reference/* $R/specimen/reference/   # reference documents (make_reference_docs.py)
 cp scripts/*.sh scripts/*.json $R/scripts/
-# Since Nov 12 2026 scripts/*.py are stubs that run the shared library (N:\Claude Work\_typelib,
+# Since Nov 12 2026 scripts/*.py are stubs that run the shared library (../_typelib,
 # one copy for Caslon, Garamont and Colines; the originals are in scripts/_pre_typelib). The
 # release ships the real code: the library's version of every script this project had, its glyph
 # checker, and this project's settings as scripts/typelib.json (read by typelib_profile.py).
@@ -30,6 +30,8 @@ for f in scripts/*.py; do
 done
 cp $L/typelib_profile.py $L/word_cuts.py $R/scripts/
 cp $L/profiles/caslon.json $R/scripts/typelib.json
+sed -i 's#[A-Z]:/[^/"]*/#../#g' $R/scripts/typelib.json      # no local paths in the public copy
+sed -i -E 's#N:(/|\\+)Claude Work(/|\\+)##g; s#N:\\+SimTools\\+_tmp\\+##g' $R/scripts/build_pica.sh $R/scripts/harvest_ligs.py
 # machine-specific paths -> plain names
 python -I -X utf8 - "$R/scripts" <<'EOF'
 import sys, os, re

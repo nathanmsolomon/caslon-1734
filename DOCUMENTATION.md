@@ -347,7 +347,7 @@ ct, the Pica roman no ffi).
 **The model.** A Kraken recognition model was fine-tuned from McCATMuS to read the
 sorts themselves: ſ, æ/œ and each ligature as its own character. Its training lines
 are the diplomatic transcriptions of the 1734 sheet and of book lines. The work is in
-`N:\Claude Work\Ligature OCR` (not part of this release); on an unseen 1617 test page
+a separate project (not part of this release); on an unseen 1617 test page
 it found 12 of 13 ligatures with no false ones.
 
 **The harvest:**
@@ -392,12 +392,12 @@ English, Pica, Long Primer No. 1 romans) are not listed.
 | Two Lines Great Primer italic | all but these 23: C Q a b d e f i l m n o p q r s t u ſ , ? - ſt | — |
 | Two Lines English roman | all but these 23: C Q a b d e f i l m n o p q r s t u ſ , ? - ſt | — |
 | Two Lines English italic | all but these 23: C Q a b d e f i l m n o p q r s t u ſ , ? - ſt | — |
-| Double Pica roman | X Z Æ Œ æ œ 0 1 2 3 4 6 7 8 9 ' & ffl ſſ ſſi ſl | U Y z fl ffi ſk |
-| Double Pica italic | P R S T U V W X Y Z Æ Œ g h k v w x y z æ œ 0 1 2 3 4 6 7 8 9 ' & fl ffi ffl ſi ſſ ſſi ſh ſk ſl ct | — |
+| Double Pica roman | X Z Æ Œ æ œ 0 1 2 3 4 5 6 7 8 9 ' & ffl ſſ ſſi ſl | Y z fl ffi ſk |
+| Double Pica italic | P R S T U V W X Y Z Æ Œ g h k v w x y z æ œ 0 1 2 3 4 5 6 7 8 9 ' & fl ffi ffl ſi ſſ ſſi ſh ſk ſl ct | — |
 | Great Primer roman | X Æ Œ œ ſk | Z ffl ſl |
-| Great Primer italic | X Æ Œ œ ffi ffl ſſ ſſi ſh ſk ſl | U Z |
+| Great Primer italic | X Æ Œ œ ffi ffl ſſ ſſi ſh ſk ſl | Z |
 | English roman | Æ Œ œ ffl ſk | — |
-| English italic | X Z Æ Œ œ ffi ffl ſſ ſh ſk ſl | fl |
+| English italic | X Æ Œ œ ffi ffl ſſ ſh ſk ſl | fl |
 | Pica roman | Æ Œ | ffl ſk |
 | Pica italic | Æ Œ æ œ fi ffi ſh ſk ſl | ffl |
 | Small Pica No. 1 roman | Æ Œ æ œ ! ffl | fl ſk |
@@ -405,11 +405,11 @@ English, Pica, Long Primer No. 1 romans) are not listed.
 | Small Pica No. 2 roman | Æ Œ œ ffl | — |
 | Small Pica No. 2 italic | Æ Œ œ ff fl ffl ſh ſk ſl | — |
 | Long Primer No. 1 roman | Œ œ ffi | — |
-| Long Primer No. 1 italic | Œ w œ ff fl ffi ffl ſſi ſh ſk ſl | — |
+| Long Primer No. 1 italic | Œ œ ff fl ffi ffl ſſi ſh ſk ſl | — |
 | Long Primer No. 2 roman | Œ œ ffl | ffi |
 | Long Primer No. 2 italic | Œ œ ff fl ffl ſh ſk ſl | ſſi |
 | Brevier roman | Œ | ffl ſk |
-| Brevier italic | Œ h j w z œ ff ffl ſh ſk ſl | ffi ſſi |
+| Brevier italic | Œ j œ ff ffl ſh ſk ſl | ffi ſſi |
 | Titling 1 | all but these 8: A B C D E G H K | — |
 | Titling 2 | all but these 11: A B C D E F G H I J K | — |
 | Titling 3 | O P Q R S T U V W X Y Z Æ Œ | — |
@@ -431,8 +431,9 @@ Where the gaps come from:
   other letters (section 5, rejected singles).
 - **Italic ligatures** (ff, fl, ſh, ſk, ſl…) in the smaller sizes: rarely on the
   sheet, and book italic ligatures were mostly misread or too few.
-- **Removed on checking**: Brevier italic h w z j, Long Primer No. 1 italic w,
-  English italic Z, Small Pica No. 1 ! (all misread l): OCR misreads or impressions
+- **Stand-ins** (since 1.3, counted as present above): Brevier italic w is two v's set close; U is V in the
+  regular Double Pica roman and Great Primer italic (the Impression fonts have a real U).
+- **Removed on checking**: Brevier italic j, Double Pica 5 (a semicolon), Small Pica No. 1 ! (all misread l): OCR misreads or impressions
   that do not look like the letter (finalize.log; check_plausible.py; reject_glyphs.json).
 - **Great Primer X**: no text-size X in either confirmed book (section 7a).
 

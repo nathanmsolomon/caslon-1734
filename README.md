@@ -18,7 +18,8 @@ seven sizes of titling capitals: **62 fonts**.
 
 ## Faithful, not completed
 
-Nothing is invented. A letter is used only when real impressions of that size and cut
+Nothing is invented. The only stand-ins are the printers' own: two v's set close for w in Brevier italic, and V for U in
+two fonts. A letter is used only when real impressions of that size and cut
 exist; letters taken from books alone need at least five agreeing impressions in the
 clean fonts, and a single impression checked by eye in the Impression fonts. Letters
 for which no reliable impression exists are **missing**, and listed per font in
@@ -97,6 +98,20 @@ On Windows, right-click the files and choose *Install*.
 
 ## Changes
 
+- **1.3** (December 2026): wrong sorts replaced from the prints, more letters that can be typed, and spacing.
+  - Double Pica full stop: it was a comma, because the book's stops and commas had been read as one sign; it is now the
+    average of the true stops (Glynn, 1757). The Double Pica 5 is removed: every copy of it was a semicolon.
+  - Brevier italic h is averaged from italic copies only (Juvenal; the old one was roman), and h, z and w can be typed. The w is
+    two v's set close, as printers of the time did; no italic w of this fount has been found.
+  - Long Primer No. 1 italic w and English italic Z can be typed.
+  - Question marks of both Long Primers and Small Pica No. 1 stand clear of their dots; Long Primer No. 2 italic has its own italic
+    one. Brevier roman !, ct and Æ and Brevier italic semicolon are remade, and æ in Long Primer No. 1 and Small Pica No. 2 italic
+    has its eye open.
+  - j and about forty other letters that stood much too loose or tight are respaced, and italic punctuation no longer touches the letter before it.
+  - The curly apostrophe (’) types the apostrophe. U gives V in the regular Double Pica roman and Great Primer italic, which have no U.
+  - Pica roman lost an unused ſb that was really ſt.
+  - These changes are set into the finished fonts, so a plain run of the scripts does not reproduce them. The reference
+    documents in `specimen/reference/` still show earlier fonts.
 - **1.2** (December 2026): 108 badly formed letters rebuilt, in the regular fonts. Some averages had wrong letters, blotted or broken
   impressions among their copies; those copies are left out and the letter averaged again from the
   good ones, or taken from the only good one. No shape is invented.

@@ -1,10 +1,10 @@
 """Harvest ligature sorts found by the ligature-reading OCR model (ligocr, see
-N:\\Claude Work\\Ligature OCR) from a book already confirmed as a Caslon cut.
+Ligature OCR) from a book already confirmed as a Caslon cut.
 
 Usage: python -I harvest_ligs.py <split.json> <alto_dir> <page_dir> <ppi> <out_root> <sort> <style>
                                  <locator_avg_dir> <locator_scale> [--slant 16.5] [--min-ncc 0.5]
 
-split.json (N:\\SimTools\\_tmp\\caslon_trial\\split_style.py): each word holding the
+split.json (caslon_trial\\split_style.py): each word holding the
 sort, its page and its style (roman/italic, from the word's measured slant). For each
 word of the wanted style:
   1. the page is resampled to 600 ppi (k = 600/ppi) and, for italic, sheared upright by

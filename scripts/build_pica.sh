@@ -11,7 +11,7 @@ PY="python -I -X utf8"
 A=work/pica_roman_avg4; rm -rf $A
 # Corruptae Latinitatis (work/cl, cli; confirmed as Pica Oct 21) adds æ œ Æ: averaging only
 # work/rpAX (Oct 30): roman ffi from the same book, found by the ligature-reading OCR model
-# (N:/Claude Work/Ligature OCR) and harvested by scripts/harvest_ligs.py (the Pica had no ffi)
+# (Ligature OCR) and harvested by scripts/harvest_ligs.py (the Pica had no ffi)
 (echo work/pica_roman_p0; echo work/pica_roman_p1; echo work/pica_roman_p2; cat work/rpA_dirs.txt; ls -d work/cl/n* 2>/dev/null | sed 's/^/+/'; ls -d work/rpAX/n* 2>/dev/null | sed 's/^/+/') > work/pica_roman_sources.txt
 $PY scripts/average.py $A @work/pica_roman_sources.txt > work/pica_roman_avg4_log.txt 2>&1
 $PY scripts/spacing.py $A 7 work/pica_roman_p0 work/pica_roman_p1 work/pica_roman_p2 | head -1
