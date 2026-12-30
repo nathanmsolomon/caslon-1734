@@ -447,6 +447,8 @@ overset text, saves the .indd, exports the PDF) finish them. InDesign was checke
 output the OpenType fonts correctly. In both, characters a font lacks are set in
 another typeface (Cambria, Minion Pro), never in Caslon. The InDesign document with
 its fonts in a Document Fonts folder is a Release download.
+Since 1.3.1 the Word document, its PDF and the IDML are remade with the current fonts (the TrueType fonts are
+put into the Word document directly). InDesign's own document and PDF date from 1.0.
 
 ## 9. Reproducing
 `sh scripts/rebuild_all.sh` (after any harvest change: `sh scripts/relabel_all.sh`

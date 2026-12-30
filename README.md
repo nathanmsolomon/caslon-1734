@@ -87,7 +87,8 @@ On Windows, right-click the files and choose *Install*.
 - `specimen/reference/`: reference documents showing every font at its true size with
   the 1734 sheet's own text: `Caslon1734_reference.docx` (Word, fonts embedded),
   `Caslon1734_reference.idml` (InDesign), and a PDF of each (Word's and InDesign's
-  rendering). The InDesign document with its fonts is a download on the Releases page.
+  rendering; InDesign's PDF was made with version 1.0 of the fonts). The IDML with
+  its fonts is a download on the Releases page; InDesign's own document, made with 1.0, is on release v1.0.
 - `DOCUMENTATION.md`: aims, every source, the pipeline, rules and decisions, quality
   checks and fidelity, every fix, and what each face contains.
 - `EXTENDING.md`: how to add a source, a letter or a size and rebuild.
@@ -98,6 +99,10 @@ On Windows, right-click the files and choose *Install*.
 
 ## Changes
 
+- **1.3.1** (December 2026): no letter changes its look. Nine ligatures (ffi, ffl, ſſi, ſk in some sizes) had overlapping
+  outlines, which could leave small gaps in cutting or engraving software; they are now one outline.
+  The box shown for a missing character is an open box again, not a black one.
+  The Word and IDML reference documents show the current fonts.
 - **1.3** (December 2026): wrong sorts replaced from the prints, more letters that can be typed, and spacing.
   - Double Pica full stop: it was a comma, because the book's stops and commas had been read as one sign; it is now the
     average of the true stops (Glynn, 1757). The Double Pica 5 is removed: every copy of it was a semicolon.
@@ -110,8 +115,7 @@ On Windows, right-click the files and choose *Install*.
   - j and about forty other letters that stood much too loose or tight are respaced, and italic punctuation no longer touches the letter before it.
   - The curly apostrophe (’) types the apostrophe. U gives V in the regular Double Pica roman and Great Primer italic, which have no U.
   - Pica roman lost an unused ſb that was really ſt.
-  - These changes are set into the finished fonts, so a plain run of the scripts does not reproduce them. The reference
-    documents in `specimen/reference/` still show earlier fonts.
+  - These changes are set into the finished fonts, so a plain run of the scripts does not reproduce them.
 - **1.2** (December 2026): 108 badly formed letters rebuilt, in the regular fonts. Some averages had wrong letters, blotted or broken
   impressions among their copies; those copies are left out and the letter averaged again from the
   good ones, or taken from the only good one. No shape is invented.
